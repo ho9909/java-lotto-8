@@ -8,7 +8,7 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = numbers;
+        this.numbers = toSortedImmutable(numbers);
     }
 
     private void validate(List<Integer> numbers) {
@@ -22,15 +22,15 @@ public class Lotto {
     // TODO: 추가 기능 구현
     private void ensureRange(List<Integer> numbers) {
         for (Integer n : numbers) {
-            if ( n == null || n < 1 || n > 45) {
-                throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이여야 합니다.")
+            if (n == null || n < 1 || n > 45) {
+                throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이여야 합니다.");
             }
         }
     }
 
     private void ensureUnique(List<Integer> numbers) {
-        if(new HashSet<>(numbers).size() != numbers.size()) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호에 중복이 있습니다.")
+        if (new HashSet<>(numbers).size() != numbers.size()) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호에 중복이 있습니다.");
         }
     }
 
@@ -41,6 +41,6 @@ public class Lotto {
     }
 
     public List<Integer> getNumbers() {
-        return new ArrayList<>(numbers); //방어적 복사
+        return new ArrayList<>(numbers); // 방어적 복사
     }
 }
