@@ -1,6 +1,7 @@
 package lotto;
 
 import java.util.*;
+// 로또 기본 클래스
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -40,6 +41,6 @@ public class Lotto {
     }
 
     public List<Integer> getNumbers() {
-        return new ArrayList<>(numbers);
+        return new ArrayList<>(numbers); //방어적 복사
     }
 }
