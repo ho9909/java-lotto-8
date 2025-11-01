@@ -12,38 +12,53 @@ public class LottoService {
 
     public void run() {
         try {
-            int money = input.readMoney();
+            int money = promptMoney();
             List<Lotto> tickets = buy(money);
             output.printTickets(tickets);
 
-            WinningNumbers winning = createWinning();
+            WinningNumbers winning = promptWinning();
             Result result = compare(tickets, winning);
             output.printStatistics(result, money);
-        } catch(IllegalArgumentException e) {
+        } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
             run();
+        }
+    }
+
+    private int promptMoney() {
+        while (true) {
+            try {
+                return input.readMoney();
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    private WinningNumbers promptWinning() {
+        while(true) {
+            try {
+                List<Integer> nums = input.readWinningNumbers();
+                int bonus = input.readBonusNumbers();
+                return new WinningNumbers(new Lotto(nums), bonus);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
         }
     }
 
     public List<Lotto> buy(int money) {
         int count = money / 1000;
         List<Lotto> list = new ArrayList<>();
-        for(int i = 0; i < count; i++){
+        for (int i = 0; i < count; i++) {
             list.add(new Lotto(Randoms.pickUniqueNumbersInRange(1, 45, 6)));
         }
         return list;
     }
 
-    private WinningNumbers createWinning() {
-        List<Integer> nums = input.readWinningNumbers();
-        int bonus = input.readBonusNumbers();
-        Lotto winning  = new Lotto(nums);
-        return new WinningNumbers(winning, bonus);
-    }
-
     public Result compare(List<Lotto> tickets, WinningNumbers winning) {
-        Result  r = new Result();
-        for(Lotto t : tickets) {
+        Result r = new Result();
+        for (Lotto t : tickets) {
             r.add(winning.match(t));
         }
         return r;
